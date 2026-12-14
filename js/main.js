@@ -196,14 +196,14 @@
     videos.forEach(function (v) { v.preload = 'auto'; tryPlay(v); });
   }
 
-  // Conversão do Google Ads: todo clique para o WhatsApp dispara "whatsapp_click"
+  // Conversão do Google Ads: todo clique para o WhatsApp dispara o evento "whatsapp"
   // com a posição do botão (header, hero, investimento, final, flutuante...).
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[data-wa]');
     if (!a) return;
     var origem = a.getAttribute('data-wa');
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'whatsapp_click', origem: origem });
+    window.dataLayer.push({ event: 'whatsapp', origem: origem });
     // A conversão do Google Ads é configurada no GTM (GTM-NHKDL5KV), acionada por este evento.
   });
 })();
