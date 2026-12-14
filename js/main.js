@@ -204,6 +204,9 @@
     var origem = a.getAttribute('data-wa');
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'whatsapp', origem: origem });
+    // Google Analytics 4 (G-YTXEBVXDKT, carregado pelo GTM): evento "clique_whatsapp"
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('event', 'clique_whatsapp', { origem: origem, botao: (a.textContent || '').trim().slice(0, 60) || 'flutuante' });
     // A conversão do Google Ads é configurada no GTM (GTM-NHKDL5KV), acionada por este evento.
   });
 })();
