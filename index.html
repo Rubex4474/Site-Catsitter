@@ -34,8 +34,14 @@
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- [GOOGLE ADS] colar aqui a tag global (gtag.js) da conta de anúncios.
-       Os cliques no WhatsApp já disparam o evento "whatsapp_click" (ver js/main.js). -->
+  <!-- Google Tag Manager (GTM-NHKDL5KV). Os cliques no WhatsApp enviam ao dataLayer o evento
+       "whatsapp_click" com a variável "origem" (ver js/main.js): usar como acionador da conversão do Ads. -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NHKDL5KV');</script>
+  <!-- End Google Tag Manager -->
 
   <!-- [DOMÍNIO] URLs com www.catsitteryasmim.com.br -->
   <script type="application/ld+json">
@@ -191,6 +197,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NHKDL5KV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="strip">Natal e Ano Novo: ainda temos algumas datas</div>

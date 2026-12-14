@@ -204,10 +204,6 @@
     var origem = a.getAttribute('data-wa');
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'whatsapp_click', origem: origem });
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'whatsapp_click', { origem: origem });
-      // [GOOGLE ADS] quando tiver o rótulo de conversão, descomentar e preencher:
-      // window.gtag('event', 'conversion', { send_to: 'AW-XXXXXXXXX/XXXXXXXXXXXX' });
-    }
+    // A conversão do Google Ads é configurada no GTM (GTM-NHKDL5KV), acionada por este evento.
   });
 })();
