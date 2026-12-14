@@ -286,3 +286,4 @@ h1, h2, h3, p { margin: 0; }
 /* H1 do topo: inclui a palavra-chave (eyebrow) sem mudar o visual */
 .hero__title { font-size: inherit; font-weight: inherit; line-height: inherit; }
 .hero__title .eyebrow, .hero__title .h1 { display: block; }
+.quote__nota { font-size: 14px; color: var(--muted); margin: -8px 0 24px; }
