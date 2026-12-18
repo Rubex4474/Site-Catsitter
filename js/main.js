@@ -207,6 +207,8 @@
     // Google Analytics 4 (G-YTXEBVXDKT, carregado pelo GTM): evento "clique_whatsapp"
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('event', 'clique_whatsapp', { origem: origem, botao: (a.textContent || '').trim().slice(0, 60) || 'flutuante' });
+    // Meta Pixel: evento personalizado para conversão personalizada (campanha de vendas)
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'CliqueWhatsApp', { origem: origem });
     // A conversão do Google Ads é configurada no GTM (GTM-NHKDL5KV), acionada por este evento.
   });
 })();
