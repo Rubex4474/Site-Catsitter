@@ -250,6 +250,14 @@
       f.fim.min = f.inicio.value || hojeISO();
       if (f.fim.value && f.fim.value < f.inicio.value) f.fim.value = f.inicio.value;
     });
+    // "Outra cidade": abre o campo para a pessoa escrever qual
+    var campoOutra = form.querySelector('.campo--outra');
+    f.cidade.addEventListener('change', function () {
+      var outra = f.cidade.value === 'Outra';
+      campoOutra.hidden = !outra;
+      if (outra) f.cidade_outra.focus(); else { f.cidade_outra.value = ''; campoOutra.classList.remove('is-erro'); }
+    });
+    var cidadeFinal = function () { return f.cidade.value === 'Outra' ? f.cidade_outra.value.trim() : f.cidade.value; };
     var gatos = f.gatos;
     form.querySelector('[data-menos]').addEventListener('click', function () { gatos.value = Math.max(1, (parseInt(gatos.value, 10) || 1) - 1); });
     form.querySelector('[data-mais]').addEventListener('click', function () { gatos.value = Math.min(30, (parseInt(gatos.value, 10) || 0) + 1); });
@@ -263,7 +271,8 @@
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var faltando = [];
-      [['inicio', 'a data de início (De)'], ['fim', 'a data final (Até)'], ['cidade', 'a cidade'], ['bairro', 'o bairro'], ['gatos', 'quantos gatos']].forEach(function (c) {
+      [['inicio', 'a data de início (De)'], ['fim', 'a data final (Até)'], ['cidade', 'a cidade'], ['cidade_outra', 'qual é a cidade'], ['bairro', 'o bairro'], ['gatos', 'quantos gatos']].forEach(function (c) {
+        if (c[0] === 'cidade_outra' && f.cidade.value !== 'Outra') return;
         var el = f[c[0]];
         var vazio = !String(el.value).trim() || (c[0] === 'gatos' && !(parseInt(el.value, 10) >= 1));
         el.closest('.campo').classList.toggle('is-erro', vazio);
@@ -285,13 +294,13 @@
       var periodo = f.inicio.value === f.fim.value ? br(f.inicio.value) : br(f.inicio.value) + ' a ' + br(f.fim.value);
       var msg = 'Olá, Yasmim! Vim pelo site e quero agendar visitas. 🐾\n\n' +
         '📅 Datas: ' + periodo + ' (' + dias + (dias > 1 ? ' dias' : ' dia') + ')\n' +
-        '📍 Local: ' + f.bairro.value.trim() + ', ' + f.cidade.value + '\n' +
+        '📍 Local: ' + f.bairro.value.trim() + ', ' + cidadeFinal() + '\n' +
         '🐱 Gatos: ' + nGatos + '\n\n' +
         'Já vi os valores no site. Tem disponibilidade?';
 
       // ===== LEAD QUALIFICADO (único lugar do site que dispara) =====
-      var dados = { origem: origemAtual, cidade: f.cidade.value, gatos: nGatos, dias: dias };
-      window.dataLayer.push({ event: 'lead_qualificado', origem: dados.origem, cidade: dados.cidade, gatos: nGatos, dias: dias });
+      var dados = { origem: origemAtual, cidade: cidadeFinal(), cidade_atendida: f.cidade.value !== 'Outra', gatos: nGatos, dias: dias };
+      window.dataLayer.push({ event: 'lead_qualificado', origem: dados.origem, cidade: dados.cidade, cidade_atendida: dados.cidade_atendida, gatos: nGatos, dias: dias });
       window.gtag('event', 'lead_qualificado', dados);                                       // Google Analytics 4
       if (typeof window.fbq === 'function') window.fbq('trackCustom', 'LeadQualificado', dados); // Meta Pixel
 

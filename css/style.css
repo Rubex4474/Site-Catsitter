@@ -340,3 +340,5 @@ h1, h2, h3, p { margin: 0; }
   .fab { transition: transform .2s ease, opacity .2s ease; }
   .em-precos .fab { opacity: 0; transform: scale(.6); pointer-events: none; }
 }
+.campo[hidden] { display: none; }
+@media (min-width: 481px) { .campo--outra { grid-column: 1 / -1; order: 3; } }
