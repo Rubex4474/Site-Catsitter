@@ -238,8 +238,9 @@
       erro.hidden = true;
       dlg.showModal();
       document.documentElement.style.overflow = 'hidden';
-      // só para acompanhar o funil no Analytics (não é conversão)
-      window.gtag('event', 'abriu_formulario', { origem: origemAtual });
+      // Funil: quantas pessoas abrem o formulário (não é conversão)
+      window.gtag('event', 'abriu_formulario', { origem: origemAtual });                                        // Google Analytics 4
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'AbriuFormulario', { origem: origemAtual }); // Meta Pixel
     });
 
     dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
