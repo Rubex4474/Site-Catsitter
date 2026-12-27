@@ -342,3 +342,6 @@ h1, h2, h3, p { margin: 0; }
 }
 .campo[hidden] { display: none; }
 @media (min-width: 481px) { .campo--outra { grid-column: 1 / -1; order: 3; } }
+.form__aviso { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FDE8EC; border: 2px solid #D93654; color: #8E1630; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.form__aviso .ico { flex: none; width: 22px; height: 22px; margin-top: 1px; color: #D93654; }
+.form__aviso strong { color: #8E1630; font-weight: 800; }
