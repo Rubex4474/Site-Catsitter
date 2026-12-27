@@ -196,6 +196,15 @@
     videos.forEach(function (v) { v.preload = 'auto'; tryPlay(v); });
   }
 
+  // Na seção de valores o botão "Reservar minha data" fica grudado na tela (celular):
+  // esconde o botão flutuante nesse trecho para não ficar um em cima do outro.
+  var secPrecos = document.getElementById('investimento');
+  if (secPrecos && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      document.documentElement.classList.toggle('em-precos', e[0].isIntersecting);
+    }, { rootMargin: '0px 0px -40% 0px' }).observe(secPrecos);
+  }
+
   // Botões de contato (data-wa): em vez de ir direto ao WhatsApp, abrem o formulário.
   // O evento de LEAD QUALIFICADO só dispara no botão "Enviar para a Yasmim".
   var WA = '5511971934141';

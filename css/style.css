@@ -322,3 +322,21 @@ h1, h2, h3, p { margin: 0; }
 .datas { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
 .datas legend { padding: 0; margin-bottom: 8px; font-weight: 800; font-size: 16px; }
 @media (max-width: 480px) { .datas .form__linha { grid-template-columns: 1fr 1fr; gap: 10px; } .datas .campo input { padding: 0 10px; font-size: 15px; } }
+
+/* ---------- Valores no celular: botão sempre à vista ---------- */
+/* O botão "Reservar minha data" gruda no rodapé da tela enquanto a pessoa está na seção de valores. */
+@media (max-width: 719px) {
+  #investimento { padding-top: 36px; }
+  #investimento .h2 { margin-bottom: 18px; }
+  .prices { gap: 10px; }
+  .price { padding: 18px 20px; gap: 4px; }
+  .price__val { font-size: 32px; }
+  .price__val--sm { font-size: 24px; }
+  .price__val--txt { font-size: 21px; }
+  .price__desc { font-size: 15px; }
+  .uber { padding: 16px; gap: 12px; }
+  .uber__ico { width: 44px; height: 44px; border-radius: 14px; }
+  #investimento .btn--center { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; margin-top: 20px; box-shadow: 0 16px 32px -8px rgba(43, 33, 66, .5); }
+  .fab { transition: transform .2s ease, opacity .2s ease; }
+  .em-precos .fab { opacity: 0; transform: scale(.6); pointer-events: none; }
+}
