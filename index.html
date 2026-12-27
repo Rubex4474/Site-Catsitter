@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261226b">
+  <link rel="stylesheet" href="css/style.css?v=20261226c">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Google Tag Manager (GTM-NHKDL5KV). Os cliques no WhatsApp enviam ao dataLayer o evento
@@ -230,7 +230,7 @@
         <a href="#visita">A visita</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <a class="btn btn--sm" href="#investimento">Agendar</a>
+      <a class="btn btn--sm" data-wa="header" data-auto href="#investimento">Agendar</a>
     </div>
   </header>
 
@@ -483,7 +483,7 @@
     </div>
   </footer>
 
-  <!-- FORMULÁRIO DE AGENDAMENTO: abre em todo botão de contato (data-wa).
+  <!-- FORMULÁRIO DE AGENDAMENTO: abre nos botões de contato abaixo do preço (data-wa).
        Só o botão "Enviar para a Yasmim" dispara o evento de lead qualificado. -->
   <dialog class="form-modal" id="form-agendar" aria-labelledby="form-titulo">
     <form class="form" id="form-agendar-form" novalidate>
@@ -492,16 +492,19 @@
       <h2 class="form__titulo" id="form-titulo">Me conta da sua viagem</h2>
       <p class="form__sub">Preencha rapidinho e a sua mensagem chega no meu WhatsApp com tudo certinho. 💜</p>
 
-      <div class="form__linha">
-        <label class="campo">
-          <span>Primeiro dia de visita</span>
-          <input type="date" name="inicio" required>
-        </label>
-        <label class="campo">
-          <span>Último dia de visita</span>
-          <input type="date" name="fim" required>
-        </label>
-      </div>
+      <fieldset class="datas">
+        <legend>Para quando seriam as visitas?</legend>
+        <div class="form__linha">
+          <label class="campo">
+            <span>De</span>
+            <input type="date" name="inicio" required>
+          </label>
+          <label class="campo">
+            <span>Até</span>
+            <input type="date" name="fim" required>
+          </label>
+        </div>
+      </fieldset>
 
       <div class="form__linha">
         <label class="campo">
@@ -539,10 +542,10 @@
     </form>
   </dialog>
 
-  <a class="fab" data-wa="flutuante" href="https://wa.me/5511971934141?text=Ol%C3%A1%2C%20Yasmim!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar com a Yasmim no WhatsApp">
+  <a class="fab" data-wa="flutuante" data-auto href="https://wa.me/5511971934141?text=Ol%C3%A1%2C%20Yasmim!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar com a Yasmim no WhatsApp">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
   </a>
 
-  <script src="js/main.js?v=20261226b" defer></script>
+  <script src="js/main.js?v=20261226c" defer></script>
 </body>
 </html>

@@ -217,6 +217,12 @@
       var a = ev.target.closest && ev.target.closest('a[data-wa]');
       if (!a) return;
       ev.preventDefault();
+      // Botões fixos (menu e flutuante): antes do preço levam até o preço; dali para baixo abrem o formulário.
+      var precos = document.getElementById('investimento');
+      if (a.hasAttribute('data-auto') && precos && precos.getBoundingClientRect().top > window.innerHeight * 0.4) {
+        precos.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       origemAtual = a.getAttribute('data-wa');
       f.inicio.min = hojeISO();
       f.fim.min = f.inicio.value || hojeISO();
@@ -248,7 +254,7 @@
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var faltando = [];
-      [['inicio', 'o primeiro dia'], ['fim', 'o último dia'], ['cidade', 'a cidade'], ['bairro', 'o bairro'], ['gatos', 'quantos gatos']].forEach(function (c) {
+      [['inicio', 'a data de início (De)'], ['fim', 'a data final (Até)'], ['cidade', 'a cidade'], ['bairro', 'o bairro'], ['gatos', 'quantos gatos']].forEach(function (c) {
         var el = f[c[0]];
         var vazio = !String(el.value).trim() || (c[0] === 'gatos' && !(parseInt(el.value, 10) >= 1));
         el.closest('.campo').classList.toggle('is-erro', vazio);
@@ -256,7 +262,7 @@
       });
       if (!faltando.length && f.fim.value < f.inicio.value) {
         f.fim.closest('.campo').classList.add('is-erro');
-        erro.textContent = 'O último dia precisa ser depois do primeiro.';
+        erro.textContent = 'A data do "Até" precisa ser igual ou depois da data do "De".';
         erro.hidden = false; return;
       }
       if (faltando.length) {

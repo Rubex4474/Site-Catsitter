@@ -319,3 +319,6 @@ h1, h2, h3, p { margin: 0; }
   .form__linha { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .form-modal[open] { animation: none; } }
+.datas { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
+.datas legend { padding: 0; margin-bottom: 8px; font-weight: 800; font-size: 16px; }
+@media (max-width: 480px) { .datas .form__linha { grid-template-columns: 1fr 1fr; gap: 10px; } .datas .campo input { padding: 0 10px; font-size: 15px; } }
