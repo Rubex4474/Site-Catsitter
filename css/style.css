@@ -286,3 +286,36 @@ h1, h2, h3, p { margin: 0; }
 .hero__title { font-size: inherit; font-weight: inherit; line-height: inherit; }
 .hero__title .eyebrow, .hero__title .h1 { display: block; }
 .quote figcaption { margin-top: auto; padding-top: 4px; } /* nome sempre no rodapé do cartão, alinhado entre os 3 */
+
+/* ---------- Formulário de agendamento (pop-up) ---------- */
+.form-modal { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--radius); background: #fff; color: var(--ink); box-shadow: 0 30px 80px -20px rgba(43, 33, 66, .45); overflow: auto; }
+.form-modal::backdrop { background: rgba(43, 33, 66, .55); backdrop-filter: blur(3px); }
+.form-modal[open] { animation: form-in .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes form-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+.form { position: relative; padding: 28px 24px 22px; display: grid; gap: 14px; }
+.form .eyebrow { margin: 0; }
+.form__titulo { margin: -6px 0 0; font-size: 28px; line-height: 1.1; font-weight: 800; }
+.form__sub { margin: -4px 0 4px; color: var(--muted); font-size: 15px; }
+.form__fechar { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--lilas); color: var(--ink); font: 700 24px/1 var(--font); cursor: pointer; }
+.form__fechar:hover { background: var(--lilas-3); }
+.form__linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.campo { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.campo input, .campo select { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--borda); border-radius: 14px; background: var(--lilas-2); color: var(--ink); font: 600 16px var(--font); -webkit-appearance: none; appearance: none; }
+.campo select { background-image: linear-gradient(45deg, transparent 50%, var(--roxo) 50%), linear-gradient(135deg, var(--roxo) 50%, transparent 50%); background-position: right 18px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 32px; }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--roxo); background-color: #fff; }
+.campo.is-erro input, .campo.is-erro select { border-color: #C2334F; background-color: #FFF4F6; }
+.contador { display: inline-grid; grid-template-columns: 48px 72px 48px; gap: 8px; }
+.contador button { min-height: 48px; border: 0; border-radius: 14px; background: var(--lilas); color: var(--roxo-esc); font: 800 22px var(--font); cursor: pointer; }
+.contador button:hover { background: var(--lilas-3); }
+.contador input { text-align: center; padding: 0 6px; -moz-appearance: textfield; }
+.contador input::-webkit-outer-spin-button, .contador input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.form__erro { margin: 0; padding: 10px 14px; border-radius: 12px; background: #FFF4F6; color: #A3203D; font-weight: 700; font-size: 14px; }
+.form__enviar { width: 100%; margin-top: 4px; border: 0; cursor: pointer; font-family: var(--font); background: #1FA855; }
+.form__enviar:hover { background: #178A45; }
+.form__nota { margin: -4px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 480px) {
+  .form { padding: 24px 18px 18px; }
+  .form__titulo { font-size: 24px; padding-right: 40px; }
+  .form__linha { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .form-modal[open] { animation: none; } }

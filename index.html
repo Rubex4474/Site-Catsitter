@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261226a">
+  <link rel="stylesheet" href="css/style.css?v=20261226b">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Google Tag Manager (GTM-NHKDL5KV). Os cliques no WhatsApp enviam ao dataLayer o evento
@@ -483,10 +483,66 @@
     </div>
   </footer>
 
+  <!-- FORMULÁRIO DE AGENDAMENTO: abre em todo botão de contato (data-wa).
+       Só o botão "Enviar para a Yasmim" dispara o evento de lead qualificado. -->
+  <dialog class="form-modal" id="form-agendar" aria-labelledby="form-titulo">
+    <form class="form" id="form-agendar-form" novalidate>
+      <button type="button" class="form__fechar" data-fechar aria-label="Fechar">&times;</button>
+      <p class="eyebrow">Agendamento</p>
+      <h2 class="form__titulo" id="form-titulo">Me conta da sua viagem</h2>
+      <p class="form__sub">Preencha rapidinho e a sua mensagem chega no meu WhatsApp com tudo certinho. 💜</p>
+
+      <div class="form__linha">
+        <label class="campo">
+          <span>Primeiro dia de visita</span>
+          <input type="date" name="inicio" required>
+        </label>
+        <label class="campo">
+          <span>Último dia de visita</span>
+          <input type="date" name="fim" required>
+        </label>
+      </div>
+
+      <div class="form__linha">
+        <label class="campo">
+          <span>Cidade</span>
+          <select name="cidade" required>
+            <option value="">Selecione</option>
+            <option>Santo André</option>
+            <option>São Bernardo do Campo</option>
+            <option>São Caetano do Sul</option>
+            <option>Mauá</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Bairro</span>
+          <input type="text" name="bairro" required autocomplete="address-level3" placeholder="Ex.: Vila Assunção">
+        </label>
+      </div>
+
+      <label class="campo campo--gatos">
+        <span>Quantos gatos?</span>
+        <div class="contador">
+          <button type="button" data-menos aria-label="Menos um gato">−</button>
+          <input type="number" name="gatos" value="1" min="1" max="30" inputmode="numeric" required>
+          <button type="button" data-mais aria-label="Mais um gato">+</button>
+        </div>
+      </label>
+
+      <p class="form__erro" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn--lg form__enviar" id="enviar-lead">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        Enviar para a Yasmim
+      </button>
+      <p class="form__nota">Abre o WhatsApp com a mensagem pronta. É só tocar em enviar.</p>
+    </form>
+  </dialog>
+
   <a class="fab" data-wa="flutuante" href="https://wa.me/5511971934141?text=Ol%C3%A1%2C%20Yasmim!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar com a Yasmim no WhatsApp">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
   </a>
 
-  <script src="js/main.js?v=20261226a" defer></script>
+  <script src="js/main.js?v=20261226b" defer></script>
 </body>
 </html>

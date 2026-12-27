@@ -196,19 +196,95 @@
     videos.forEach(function (v) { v.preload = 'auto'; tryPlay(v); });
   }
 
-  // Conversão do Google Ads: todo clique para o WhatsApp dispara o evento "whatsapp"
-  // com a posição do botão (header, hero, investimento, final, flutuante...).
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[data-wa]');
-    if (!a) return;
-    var origem = a.getAttribute('data-wa');
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'whatsapp', origem: origem });
-    // Google Analytics 4 (G-YTXEBVXDKT, carregado pelo GTM): evento "clique_whatsapp"
-    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    window.gtag('event', 'clique_whatsapp', { origem: origem, botao: (a.textContent || '').trim().slice(0, 60) || 'flutuante' });
-    // Meta Pixel: evento personalizado para conversão personalizada (campanha de vendas)
-    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'CliqueWhatsApp', { origem: origem });
-    // A conversão do Google Ads é configurada no GTM (GTM-NHKDL5KV), acionada por este evento.
-  });
+  // Botões de contato (data-wa): em vez de ir direto ao WhatsApp, abrem o formulário.
+  // O evento de LEAD QUALIFICADO só dispara no botão "Enviar para a Yasmim".
+  var WA = '5511971934141';
+  var dlg = document.getElementById('form-agendar');
+  var form = document.getElementById('form-agendar-form');
+  var origemAtual = 'site';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hojeISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function br(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+  if (dlg && form && typeof dlg.showModal === 'function') {
+    var f = form.elements;
+    var erro = form.querySelector('.form__erro');
+
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[data-wa]');
+      if (!a) return;
+      ev.preventDefault();
+      origemAtual = a.getAttribute('data-wa');
+      f.inicio.min = hojeISO();
+      f.fim.min = f.inicio.value || hojeISO();
+      erro.hidden = true;
+      dlg.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      // só para acompanhar o funil no Analytics (não é conversão)
+      window.gtag('event', 'abriu_formulario', { origem: origemAtual });
+    });
+
+    dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); }); // clique fora
+    form.querySelector('[data-fechar]').addEventListener('click', function () { dlg.close(); });
+
+    f.inicio.addEventListener('change', function () {
+      f.fim.min = f.inicio.value || hojeISO();
+      if (f.fim.value && f.fim.value < f.inicio.value) f.fim.value = f.inicio.value;
+    });
+    var gatos = f.gatos;
+    form.querySelector('[data-menos]').addEventListener('click', function () { gatos.value = Math.max(1, (parseInt(gatos.value, 10) || 1) - 1); });
+    form.querySelector('[data-mais]').addEventListener('click', function () { gatos.value = Math.min(30, (parseInt(gatos.value, 10) || 0) + 1); });
+    var limpaErro = function (ev) {
+      var c = ev.target.closest && ev.target.closest('.campo'); if (c) c.classList.remove('is-erro');
+      if (!form.querySelector('.campo.is-erro')) erro.hidden = true;
+    };
+    form.addEventListener('input', limpaErro);
+    form.addEventListener('change', limpaErro);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var faltando = [];
+      [['inicio', 'o primeiro dia'], ['fim', 'o último dia'], ['cidade', 'a cidade'], ['bairro', 'o bairro'], ['gatos', 'quantos gatos']].forEach(function (c) {
+        var el = f[c[0]];
+        var vazio = !String(el.value).trim() || (c[0] === 'gatos' && !(parseInt(el.value, 10) >= 1));
+        el.closest('.campo').classList.toggle('is-erro', vazio);
+        if (vazio) faltando.push(c[1]);
+      });
+      if (!faltando.length && f.fim.value < f.inicio.value) {
+        f.fim.closest('.campo').classList.add('is-erro');
+        erro.textContent = 'O último dia precisa ser depois do primeiro.';
+        erro.hidden = false; return;
+      }
+      if (faltando.length) {
+        erro.textContent = 'Falta preencher: ' + faltando.join(', ') + '.';
+        erro.hidden = false; return;
+      }
+      erro.hidden = true;
+
+      var nGatos = parseInt(gatos.value, 10);
+      var dias = Math.round((new Date(f.fim.value) - new Date(f.inicio.value)) / 864e5) + 1;
+      var periodo = f.inicio.value === f.fim.value ? br(f.inicio.value) : br(f.inicio.value) + ' a ' + br(f.fim.value);
+      var msg = 'Olá, Yasmim! Vim pelo site e quero agendar visitas. 🐾\n\n' +
+        '📅 Datas: ' + periodo + ' (' + dias + (dias > 1 ? ' dias' : ' dia') + ')\n' +
+        '📍 Local: ' + f.bairro.value.trim() + ', ' + f.cidade.value + '\n' +
+        '🐱 Gatos: ' + nGatos + '\n\n' +
+        'Já vi os valores no site. Tem disponibilidade?';
+
+      // ===== LEAD QUALIFICADO (único lugar do site que dispara) =====
+      var dados = { origem: origemAtual, cidade: f.cidade.value, gatos: nGatos, dias: dias };
+      window.dataLayer.push({ event: 'lead_qualificado', origem: dados.origem, cidade: dados.cidade, gatos: nGatos, dias: dias });
+      window.gtag('event', 'lead_qualificado', dados);                                       // Google Analytics 4
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'LeadQualificado', dados); // Meta Pixel
+
+      var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (e) {} }
+      if (!w) setTimeout(function () { window.location.href = url; }, 300); // se o navegador bloquear a nova aba
+      dlg.close();
+    });
+  }
 })();
