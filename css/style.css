@@ -157,6 +157,8 @@ h1, h2, h3, p { margin: 0; }
 .price--xmas .price__name, .price--xmas .price__desc, .price--xmas small { color: var(--vinho-claro); }
 .price__extra { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(246, 217, 224, .3); display: flex; flex-direction: column; gap: 4px; }
 .price__val--sm { font-size: 28px; }
+.price--carnaval { background: var(--roxo); border-color: var(--roxo); color: #fff; }
+.price--carnaval .price__name, .price--carnaval .price__desc, .price--carnaval small { color: #fff; }
 .price--soft { background: var(--lilas-2); }
 
 /* FAQ */
@@ -251,7 +253,7 @@ h1, h2, h3, p { margin: 0; }
   .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .incl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .prices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 960px) {
   .nav { display: flex; }
