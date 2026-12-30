@@ -205,9 +205,12 @@
     }, { rootMargin: '0px 0px -40% 0px' }).observe(secPrecos);
   }
 
-  // Botões de contato (data-wa): em vez de ir direto ao WhatsApp, abrem o formulário.
+  // Botões de contato (data-wa): abrem o WhatsApp direto ou o formulário, conforme USAR_FORMULARIO.
   // O evento de LEAD QUALIFICADO só dispara no botão "Enviar para a Yasmim".
   var WA = '5511971934141';
+  // CHAVE DO POP-UP: false = botões abrem o WhatsApp direto (o evento de lead dispara no clique).
+  //                  true  = botões abrem o formulário (o evento dispara no "Enviar para a Yasmim").
+  var USAR_FORMULARIO = false;
   var dlg = document.getElementById('form-agendar');
   var form = document.getElementById('form-agendar-form');
   var origemAtual = 'site';
@@ -233,6 +236,16 @@
         return;
       }
       origemAtual = a.getAttribute('data-wa');
+      if (!USAR_FORMULARIO) {
+        // ===== LEAD (modo sem formulário): o clique no botão do WhatsApp é a conversão =====
+        window.dataLayer.push({ event: 'lead_qualificado', origem: origemAtual });
+        window.gtag('event', 'lead_qualificado', { origem: origemAtual });                                        // Google Analytics 4
+        if (typeof window.fbq === 'function') window.fbq('trackCustom', 'LeadQualificado', { origem: origemAtual }); // Meta Pixel
+        var url = /wa\.me/.test(a.href) ? a.href : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Olá, Yasmim! Vim pelo site e quero agendar visitas.');
+        var w = window.open(url, '_blank');
+        if (w) { try { w.opener = null; } catch (e) {} } else setTimeout(function () { window.location.href = url; }, 300);
+        return;
+      }
       f.inicio.min = hojeISO();
       f.fim.min = f.inicio.value || hojeISO();
       erro.hidden = true;
